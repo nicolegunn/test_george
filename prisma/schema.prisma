@@ -1,0 +1,60 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Recipe {
+  id           String         @id @default(uuid())
+  userId       String
+  name         String
+  servingSize  Int
+  instructions String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  ingredients  Ingredient[]
+  mealPlanEntries MealPlanEntry[]
+
+  @@index([userId])
+}
+
+model Ingredient {
+  id       String  @id @default(uuid())
+  recipeId String
+  name     String
+  quantity Float
+  unit     String
+  recipe   Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId])
+}
+
+model MealPlanEntry {
+  id          String   @id @default(uuid())
+  userId      String
+  weekKey     String
+  day         String
+  slot        String
+  recipeId    String
+  servingSize Int
+  recipe      Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekKey, day, slot])
+  @@index([userId, weekKey])
+}
+
+model GroceryCheckItem {
+  id      String  @id @default(uuid())
+  userId  String
+  weekKey String
+  itemKey String
+  checked Boolean @default(false)
+
+  @@unique([userId, weekKey, itemKey])
+  @@index([userId, weekKey])
+}
