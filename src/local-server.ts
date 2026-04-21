@@ -10,7 +10,7 @@ import type { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import { handler as recipeHandler } from './recipes/handler';
 import { handler as mealPlanHandler } from './meal-plan/handler';
 import { handler as groceryListHandler } from './grocery-list/handler';
-import { handler as authorizerHandler } from './authorizer/handler';
+import { handler as authorizerHandler } from  './authorizer/handler';
 
 const app = express();
 const PORT = process.env.PORT ?? 3001;
